@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Estudy Filkom Yptk · Absensi Mahasiswa</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font Inter Professional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & VARIABLES KAMPUS ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2fa 0%, #dfe9f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app-wrapper {
+            max-width: 560px;
+            width: 100%;
+            background: white;
+            border-radius: 40px 40px 32px 32px;
+            box-shadow: 0 25px 50px -12px rgba(8, 40, 70, 0.25);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(2px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* ---------- LOGIN SECTION ---------- */
+        .login-container {
+            background: white;
+            padding: 32px 28px;
+        }
+
+        .brand-lg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(165deg, #0a3b5e, #1c5c7c);
+            width: 90px;
+            height: 90px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 18px -6px rgba(8, 60, 90, 0.25);
+        }
+
+        .brand-lg h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #0a3b5e, #1e627f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-lg p {
+            color: #2c6a80;
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1a4b5e;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4f7e91;
+            font-size: 1.1rem;
+        }
+
+        .input-icon input {
+            width: 100%;
+            padding: 18px 18px 18px 52px;
+            border: 2px solid #d0e3ea;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            background: white;
+            transition: all 0.2s;
+            color: #0a2c3b;
+        }
+
+        .input-icon input:focus {
+            border-color: #0f6e8f;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(18, 110, 140, 0.1);
+        }
+
+        .input-icon input::placeholder {
+            color: #91b2c0;
+            font-weight: 400;
+        }
+
+        .login-btn {
+            background: linear-gradient(165deg, #0b5670, #147997);
+            border: none;
+            color: white;
+            font-weight: 800;
+            padding: 18px 24px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 12px 22px -10px #0b5269;
+            margin-top: 16px;
+            margin-bottom: 28px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .login-btn i {
+            font-size: 1.2rem;
+        }
+
+        .login-btn:active {
+            transform: scale(0.97);
+            background: linear-gradient(165deg, #094b61, #0e6a83);
+            box-shadow: 0 6px 12px -6px #094d63;
+        }
+
+        .demo-creds {
+            background: #ecf6fa;
+            border-radius: 24px;
+            padding: 20px;
+            font-size: 0.8rem;
+            border: 1px solid #b8d8e5;
+        }
+
+        .demo-creds p {
+            font-weight: 700;
+            color: #0a4052;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .demo-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #1b5b6e;
+            font-weight: 500;
+        }
+
+        .demo-item span {
+            background: white;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #0c5569;
+            border: 1px solid #9ac7d6;
+        }
+
+        /* ---------- DASHBOARD MAHASISWA & DOSEN ---------- */
+        .dashboard-container {
+            display: none;
+            background: white;
+        }
+
+        .dash-header {
+            background: linear-gradient(145deg, #0a3b5e, #124b68);
+            padding: 24px 24px 32px;
+            color: white;
+            position: relative;
+        }
+
+        .dash-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.02), transparent);
+        }
+
+        .user-profile-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-avatar {
+            width: 52px;
+            height: 52px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(4px);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.5);
+        }
+
+        .user-role h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .user-role span {
+            font-size: 0.7rem;
+            opacity: 0.95;
+            background: rgba(255,255,255,0.18);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            backdrop-filter: blur(2px);
+        }
+
+        .logout-btn i {
+            font-size: 0.75rem;
+        }
+
+        .logout-btn:active {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .date-chip {
+            background: rgba(255,255,255,0.12);
+            border-radius: 28px;
+            padding: 16px 22px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .date-today {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-today span:first-child {
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        .date-today span:last-child {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .live-hour {
+            background: #082c3a;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #e0f2fd;
+            border: 1px solid #1e637b;
+        }
+
+        .dash-content {
+            padding: 24px;
+        }
+
+        /* komponen stats Dosen */
+        .stats-grid {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #f2f9fc;
+            flex: 1;
+            min-width: 100px;
+            border-radius: 26px;
+            padding: 18px 10px;
+            border: 1px solid #d1e5ec;
+            text-align: center;
+            box-shadow: 0 6px 0 #c6dce4;
+        }
+
+        .stat-card i {
+            font-size: 1.9rem;
+            color: #0f6179;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1d5668;
+            margin-bottom: 6px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #083b49;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #3e7180;
+            font-weight: 600;
+        }
+
+        /* tabel mahasiswa (dosen) */
+        .attendance-table {
+            background: #f9fdff;
+            border-radius: 28px;
+            padding: 8px 6px;
+            border: 1px solid #daeaf0;
+            margin-bottom: 20px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 18px;
+            background: #e2f0f5;
+            border-radius: 20px;
+            font-weight: 800;
+            color: #0c4a5c;
+            margin-bottom: 8px;
+        }
+
+        .table-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            border-bottom: 1px solid #deecf2;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .mhs-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .mhs-avatar {
+            width: 44px;
+            height: 44px;
+            background: #cbe1ea;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0f4f62;
+        }
+
+        .mhs-detail {
+            font-weight: 700;
+            color: #0c4456;
+        }
+
+        .mhs-detail small {
+            display: block;
+            font-size: 0.6rem;
+            color: #537d8a;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            background: #d1ecf2;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #095a6b;
+        }
+
+        .status-badge.danger {
+            background: #ffddd3;
+            color: #aa3929;
+        }
+
+        .status-badge.warning {
+            background: #fff1ce;
+            color: #946400;
+        }
+
+        /* dashboard mahasiswa */
+        .absen-panel {
+            background: #f2f9fc;
+            border-radius: 30px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+
+        .btn-absen-dash {
+            background: linear-gradient(165deg, #126d86, #1c8aa8);
+            border: none;
+            color: white;
+            font-weight: 800;
+            padding: 18px 24px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 12px 22px -10px #0a556a;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .history-list {
+            max-height: 270px;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .filkom-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 400px) {
+            .brand-lg h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper" id="appWrapper">
+        <!-- ========== HALAMAN LOGIN ESTUDY FILKOM YPTK ========== -->
+        <div id="loginView" class="login-container">
+            <div class="brand-lg">
+                <div class="brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1>Estudy Filkom</h1>
+                <p>Yayasan Pendidikan Teknologi Khatulistiwa</p>
+                <span style="background:#e6f2f7; padding:6px 20px; border-radius:40px; margin-top:10px; font-weight:700; color:#0a4c61;"><i class="fas fa-fingerprint"></i> Absensi Mahasiswa</span>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-id-card" style="margin-right: 6px;"></i> NOBP</label>
+                <div class="input-icon">
+                    <i class="fas fa-user-graduate"></i>
+                    <input type="text" id="usernameInput" placeholder="Masukkan NOBP" autocomplete="off" value="">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-lock" style="margin-right: 6px;"></i> MATAKULIAH</label>
+                <div class="input-icon">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="passwordInput" placeholder="••••••••" value="">
+                </div>
+            </div>
+
+            <button class="login-btn" id="loginButton">
+                <i class="fas fa-arrow-right-to-bracket"></i> MASUK DASHBOARD
+            </button>
+
+            <div class="demo-creds">
+                <p><i class="fas fa-info-circle"></i> Akses Demo Estudy Filkom</p>
+                <div class="demo-item">
+                    <span>👨‍🎓 Mahasiswa</span>
+                    <span></span>
+                </div>
+                <div class="demo-item">
+                    <span>👨‍🏫 Dosen / Admin</span>
+                    <span></span>
+                </div>
+                <div style="font-size:0.7rem; margin-top:14px; color:#1e6a7a;"><i class="fas fa-university"></i> Fakultas Ilmu Komputer - YPTK</div>
+            </div>
+        </div>
+
+        <!-- ========== DASHBOARD MAHASISWA ========== -->
+        <div id="dashboardMahasiswa" class="dashboard-container">
+            <div class="dash-header">
+                <div class="user-profile-row">
+                    <div class="user-badge">
+                        <div class="user-avatar" id="mhsAvatar">ET</div>
+                        <div class="user-role">
+                            <h3 id="mhsNama">Erutd M Thalif</h3>
+                            <span><i class="fas fa-id-badge"></i> 22-0241 · INFORMATIKA</span>
+                        </div>
+                    </div>
+                    <div class="logout-btn" id="logoutMahasiswaBtn">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </div>
+                </div>
+                <div class="date-chip">
+                    <div class="date-today">
+                        <span><i class="far fa-calendar-alt"></i> ESTUDY · TANGGAL</span>
+                        <span id="dashDateMahasiswa">--, -- --- ----</span>
+                    </div>
+                    <div class="live-hour" id="liveClockMahasiswa">00:00:00</div>
+                </div>
+            </div>
+            <div class="dash-content">
+                <!-- status kehadiran mahasiswa hari ini -->
+                <div style="background:#ecf7fa; border-radius:24px; padding:18px; margin-bottom:24px; display:flex; align-items:center; gap:14px;">
+                    <i class="fas fa-clipboard-list" style="font-size:2.4rem; color:#0f6f87;"></i>
+                    <div>
+                        <div style="font-weight:800; color:#0a3e4c; font-size:1.05rem;" id="todayStatusMhs">⏳ Belum absen masuk</div>
+                        <span style="font-size:0.75rem; color:#3b7c8a;" id="todayTimeMhs">--:--</span>
+                    </div>
+                </div>
+
+                <!-- pilihan absen mahasiswa -->
+                <div style="display:flex; gap:14px; margin-bottom:26px;">
+                    <div style="flex:1; background:#f2f9fc; border-radius:22px; padding:18px 12px; text-align:center; border:2px solid transparent;" id="cardMasukMhs" data-type="masuk">
+                        <i class="fas fa-sign-in-alt" style="font-size:2rem; color:#0f6f87; margin-bottom:8px;"></i>
+                        <h4 style="font-size:1rem;">Absen Masuk</h4>
+                        <span style="font-size:0.7rem; color:#3f7a88;" id="labelMasukMhs">--:--</span>
+                    </div>
+                    <div style="flex:1; background:#f2f9fc; border-radius:22px; padding:18px 12px; text-align:center; border:2px solid transparent;" id="cardPulangMhs" data-type="pulang">
+                        <i class="fas fa-sign-out-alt" style="font-size:2rem; color:#0f6f87; margin-bottom:8px;"></i>
+                        <h4 style="font-size:1rem;">Absen Pulang</h4>
+                        <span style="font-size:0.7rem; color:#3f7a88;" id="labelPulangMhs">--:--</span>
+                    </div>
+                </div>
+
+                <button class="btn-absen-dash" id="absenButtonMhs">
+                    <i class="fas fa-check-circle"></i> ABSEN SEKARANG
+                </button>
+
+                <div style="margin-top:30px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <h3 style="font-size:1rem; color:#0a3b5e;"><i class="fas fa-history"></i>Matakuliah</h3>
+                        <button id="resetMhsBtn" style="background:none; border:1px solid #b6d6e2; padding:8px 16px; border-radius:40px; font-size:0.7rem; font-weight:600;"><i class="fas fa-rotate-left"></i> Reset</button>
+                    </div>
+                    <ul class="history-list" id="historyListMhs" style="list-style:none;"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== DASHBOARD DOSEN / ADMIN ========== -->
+        <div id="dashboardDosen" class="dashboard-container">
+            <div class="dash-header">
+                <div class="user-profile-row">
+                    <div class="user-badge">
+                        <div class="user-avatar" style="background:#175773;">DP</div>
+                        <div class="user-role">
+                            <h3>Dr. Ridwan Saputra, M.Kom</h3>
+                            <span><i class="fas fa-chalkboard-teacher"></i> Dosen · Kaprodi Informatika</span>
+                        </div>
+                    </div>
+                    <div class="logout-btn" id="logoutDosenBtn">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </div>
+                </div>
+                <div class="date-chip">
+                    <div class="date-today">
+                        <span><i class="far fa-calendar-alt"></i> DOSEN · DASHBOARD</span>
+                        <span id="dashDateDosen">--, -- --- ----</span>
+                    </div>
+                    <div class="live-hour" id="liveClockDosen">00:00:00</div>
+                </div>
+            </div>
+            <div class="dash-content">
+                <!-- statistik rekap mahasiswa -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-user-check"></i>
+                        <h4>HADIR</h4>
+                        <div class="stat-number" id="statHadirDsn">0</div>
+                        <span class="stat-label">hari ini</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-clock"></i>
+                        <h4>BELUM ABSEN</h4>
+                        <div class="stat-number" id="statBelumDsn">0</div>
+                        <span class="stat-label">belum masuk</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>TELAT</h4>
+                        <div class="stat-number" id="statTelatDsn">0</div>
+                        <span class="stat-label">12:00</span>
+                    </div>
+                </div>
+
+                <!-- Tabel rekap mahasiswa Filkom -->
+                <div class="attendance-table">
+                    <div class="table-header">
+                        <span>Mahasiswa</span>
+                        <span>Matakuliah</span>
+                    </div>
+                    <div id="dosenMahasiswaList">
+                        <!-- diisi javascript -->
+                    </div>
+                </div>
+                <p style="font-size:0.65rem; color:#3e7786; text-align:center; margin-top:10px;"><i class="fas fa-database"></i> Rekap kehadiran Estudy Filkom YPTK · tersimpan lokal</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ------------------------------------------------------------
+            // ESTUDY FILKOM YPTK - ABSENSI MAHASISWA ONLINE
+            // ------------------------------------------------------------
+            // DATABASE MAHASISWA DAN DOSEN
+            const USERS = [
+                { nim: '2202252630241', password: 'METODOLOGI', name: 'Erutd M Thalif', prodi: 'Metodologi', angkatan: '2021', avatar: 'EMT', role: 'mahasiswa' },
+                { nim: '2202252630242', password: 'PEMOGRAMANWEB', name: 'Erutd M Thalif', prodi: 'pemograman web', angkatan: '2021', avatar: 'EMT', role: 'mahasiswa' },
+                { nim: '2202252630243', password: 'IMK', name: 'Erutd M Thalif', prodi: 'Interaksi manusia Komputer', angkatan: '2021', avatar: 'EMT', role: 'mahasiswa' },
+                { nim: '12345', password: 'admin123', name: 'Dr. Ridwan Saputra, M.Kom', prodi: 'Informatika', avatar: 'RS', role: 'dosen', isDosen: true }
+            ];
+
+            const MAHASISWA_LIST = USERS.filter(u => u.role === 'mahasiswa');
+
+            // ---------- STORAGE KEYS ----------
+            const STORAGE_KEY = 'estudyFilkomAbsensi';
+            const LOGGED_USER_KEY = 'estudyFilkomUser';
+
+            // ---------- STATE ----------
+            let attendanceHistory = [];  // { id, nim, type, timestamp }
+            let currentUser = null;
+
+            // ---------- DOM ELEMENTS ----------
+            const loginView = document.getElementById('loginView');
+            const dashMhs = document.getElementById('dashboardMahasiswa');
+            const dashDsn = document.getElementById('dashboardDosen');
+            const loginBtn = document.getElementById('loginButton');
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const logoutMhs = document.getElementById('logoutMahasiswaBtn');
+            const logoutDsn = document.getElementById('logoutDosenBtn');
+
+            // Mahasiswa elements
+            const mhsAvatar = document.getElementById('mhsAvatar');
+            const mhsNama = document.getElementById('mhsNama');
+            const labelMasukMhs = document.getElementById('labelMasukMhs');
+            const labelPulangMhs = document.getElementById('labelPulangMhs');
+            const todayStatusMhs = document.getElementById('todayStatusMhs');
+            const todayTimeMhs = document.getElementById('todayTimeMhs');
+            const historyListMhs = document.getElementById('historyListMhs');
+            const resetMhsBtn = document.getElementById('resetMhsBtn');
+            const absenBtnMhs = document.getElementById('absenButtonMhs');
+            const cardMasukMhs = document.getElementById('cardMasukMhs');
+            const cardPulangMhs = document.getElementById('cardPulangMhs');
+            const dashDateMhs = document.getElementById('dashDateMahasiswa');
+            const liveClockMhs = document.getElementById('liveClockMahasiswa');
+
+            // Dosen elements
+            const dashDateDsn = document.getElementById('dashDateDosen');
+            const liveClockDsn = document.getElementById('liveClockDosen');
+            const dosenMahasiswaList = document.getElementById('dosenMahasiswaList');
+            const statHadirDsn = document.getElementById('statHadirDsn');
+            const statBelumDsn = document.getElementById('statBelumDsn');
+            const statTelatDsn = document.getElementById('statTelatDsn');
+
+            // ---------- TIME LIVE ----------
+            function updateDateTimeForAll() {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const timeStr = now.toLocaleTimeString('id-ID', { hour12: false });
+                if (dashDateMhs) dashDateMhs.textContent = dateStr;
+                if (liveClockMhs) liveClockMhs.textContent = timeStr;
+                if (dashDateDsn) dashDateDsn.textContent = dateStr;
+                if (liveClockDsn) liveClockDsn.textContent = timeStr;
+            }
+            setInterval(updateDateTimeForAll, 1000);
+            updateDateTimeForAll();
+
+            // ---------- LOAD/SAVE HISTORY ----------
+            function loadHistory() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    try { attendanceHistory = JSON.parse(stored); } 
+                    catch { attendanceHistory = []; }
+                } else {
+                    const today = new Date();
+                    const yesterday = new Date(today);
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    attendanceHistory = [
+                        { id: 'e1', nim: '210101', type: 'masuk', timestamp: new Date(today.setHours(7, 50, 0)).toISOString() },
+                        { id: 'e2', nim: '210101', type: 'pulang', timestamp: new Date(today.setHours(16, 5, 0)).toISOString() },
+                        { id: 'e3', nim: '210102', type: 'masuk', timestamp: new Date(today.setHours(8, 25, 0)).toISOString() },
+                        { id: 'e4', nim: '210103', type: 'masuk', timestamp: new Date(today.setHours(7, 42, 0)).toISOString() },
+                    ];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(attendanceHistory));
+                }
+            }
+            function saveHistory() { localStorage.setItem(STORAGE_KEY, JSON.stringify(attendanceHistory)); }
+
+            // ---------- SESSION ----------
+            function setCurrentUser(user) {
+                currentUser = user;
+                if (user) {
+                    localStorage.setItem(LOGGED_USER_KEY, JSON.stringify({ nim: user.nim, role: user.role }));
+                } else {
+                    localStorage.removeItem(LOGGED_USER_KEY);
+                }
+            }
+
+            function checkAutoLogin() {
+                const stored = localStorage.getItem(LOGGED_USER_KEY);
+                if (stored) {
+                    try {
+                        const { nim, role } = JSON.parse(stored);
+                        const user = USERS.find(u => u.nim === nim);
+                        if (user) { setCurrentUser(user); return true; }
+                    } catch(e) {}
+                }
+                return false;
+            }
+
+            // ---------- RENDER DASHBOARD ----------
+            function showDashboard(user) {
+                loginView.style.display = 'none';
+                dashMhs.style.display = 'none';
+                dashDsn.style.display = 'none';
+
+                if (user.role === 'dosen') {
+                    dashDsn.style.display = 'block';
+                    renderDashboardDosen();
+                } else {
+                    dashMhs.style.display = 'block';
+                    renderDashboardMahasiswa(user);
+                }
+            }
+
+            // ********** DASHBOARD MAHASISWA ********** 
+            function renderDashboardMahasiswa(user) {
+                mhsNama.textContent = user.name;
+                mhsAvatar.textContent = user.avatar || user.name.substring(0,2).toUpperCase();
+
+                const mhsHistory = attendanceHistory.filter(h => h.nim === user.nim).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+
+                const lastMasuk = mhsHistory.find(h => h.type === 'masuk');
+                const lastPulang = mhsHistory.find(h => h.type === 'pulang');
+                labelMasukMhs.textContent = lastMasuk ? new Date(lastMasuk.timestamp).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) : '--:--';
+                labelPulangMhs.textContent = lastPulang ? new Date(lastPulang.timestamp).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) : '--:--';
+
+                const today = new Date().toDateString();
+                const todayMasuk = mhsHistory.find(h => h.type === 'masuk' && new Date(h.timestamp).toDateString() === today);
+                if (todayMasuk) {
+                    const jamMasuk = new Date(todayMasuk.timestamp).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+                    const jam = new Date(todayMasuk.timestamp).getHours();
+                    const menit = new Date(todayMasuk.timestamp).getMinutes();
+                    if (jam > 8 || (jam === 8 && menit > 0)) {
+                        todayStatusMhs.innerHTML = `⚠️ Terlambat · ${jamMasuk}`;
+                    } else {
+                        todayStatusMhs.innerHTML = `✅ Hadir · ${jamMasuk}`;
+                    }
+                    todayTimeMhs.textContent = jamMasuk;
+                } else {
+                    todayStatusMhs.innerHTML = `⏳ Belum absen masuk`;
+                    todayTimeMhs.textContent = '--:--';
+                }
+
+                // history list
+                if (mhsHistory.length === 0) {
+                    historyListMhs.innerHTML = `<li style="text-align:center; padding:24px; color:#587e8a;">Belum ada riwayat absen</li>`;
+                } else {
+                    let html = '';
+                    mhsHistory.slice(0, 8).forEach(item => {
+                        const d = new Date(item.timestamp);
+                        const tgl = d.toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+                        const jam = d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+                        const icon = item.type === 'masuk' ? 'fa-sign-in-alt' : 'fa-sign-out-alt';
+                        const label = item.type === 'masuk' ? 'Masuk' : 'Pulang';
+                        html += `<li style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:#f6fbfd; border-radius:20px; margin-bottom:8px;">
+                                    <span><i class="fas ${icon}" style="color:#0f6f87;"></i> <strong>${label}</strong> · ${tgl}</span>
+                                    <span style="font-weight:700; color:#0a3b4f;">${jam}</span>
+                                </li>`;
+                    });
+                    historyListMhs.innerHTML = html;
+                }
+            }
+
+            // ********** DASHBOARD DOSEN ********** 
+            function renderDashboardDosen() {
+                const todayStr = new Date().toDateString();
+                let hadir = 0, belum = 0, telat = 0;
+
+                MAHASISWA_LIST.forEach(mhs => {
+                    const absenToday = attendanceHistory.filter(h => h.nim === mhs.nim && new Date(h.timestamp).toDateString() === todayStr);
+                    const masuk = absenToday.find(h => h.type === 'masuk');
+                    if (masuk) {
+                        hadir++;
+                        const jam = new Date(masuk.timestamp).getHours();
+                        const menit = new Date(masuk.timestamp).getMinutes();
+                        if (jam > 8 || (jam === 8 && menit > 0)) telat++;
+                    } else {
+                        belum++;
+                    }
+                });
+
+                statHadirDsn.textContent = hadir;
+                statBelumDsn.textContent = belum;
+                statTelatDsn.textContent = telat;
+
+                let rows = '';
+                MAHASISWA_LIST.forEach(mhs => {
+                    const absenToday = attendanceHistory.filter(h => h.nim === mhs.nim && new Date(h.timestamp).toDateString() === todayStr);
+                    const masuk = absenToday.find(h => h.type === 'masuk');
+                    let statusText = '', badgeClass = 'status-badge';
+                    
+                    if (masuk) {
+                        const jamAbsen = new Date(masuk.timestamp).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+                        const hour = new Date(masuk.timestamp).getHours();
+                        const minute = new Date(masuk.timestamp).getMinutes();
+                        if (hour > 8 || (hour === 8 && minute > 0)) {
+                            statusText = `Telat · ${jamAbsen}`;
+                            badgeClass = 'status-badge danger';
+                        } else {
+                            statusText = `Hadir · ${jamAbsen}`;
+                            badgeClass = 'status-badge';
+                        }
+                    } else {
+                        statusText = 'Belum Absen';
+                        badgeClass = 'status-badge warning';
+                    }
+
+                    rows += `<div class="table-row">
+                                <div class="mhs-info">
+                                    <div class="mhs-avatar">${mhs.avatar || mhs.nim.slice(-2)}</div>
+                                    <div class="mhs-detail">
+                                        ${mhs.name} <small>${mhs.prodi} · ${mhs.nim}</small>
+                                    </div>
+                                </div>
+                                <span class="${badgeClass}">${statusText}</span>
+                            </div>`;
+                });
+                dosenMahasiswaList.innerHTML = rows;
+            }
+
+            // ---------- ABSEN MAHASISWA ----------
+            let selectedTypeMhs = 'masuk';
+            function setActiveCardMhs(type) {
+                if (type === 'masuk') {
+                    cardMasukMhs.style.border = '3px solid #0f6f87';
+                    cardPulangMhs.style.border = '2px solid transparent';
+                } else {
+                    cardPulangMhs.style.border = '3px solid #0f6f87';
+                    cardMasukMhs.style.border = '2px solid transparent';
+                }
+                selectedTypeMhs = type;
+            }
+
+            function canAbsenPulangMhs(nim) {
+                const today = new Date().toDateString();
+                return attendanceHistory.some(h => h.nim === nim && h.type === 'masuk' && new Date(h.timestamp).toDateString() === today);
+            }
+
+            function addAbsenMahasiswa(nim, type) {
+                const lastSame = attendanceHistory.filter(h => h.nim === nim && h.type === type).sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp))[0];
+                if (lastSame) {
+                    const diffSec = (new Date() - new Date(lastSame.timestamp)) / 1000;
+                    if (diffSec < 10) {
+                        alert(`⏱️ Tunggu ${(10-diffSec).toFixed(0)} detik untuk absen ${type}`);
+                        return false;
+                    }
+                }
+                const newAbsen = {
+                    id: Date.now().toString() + Math.random(),
+                    nim: nim,
+                    type: type,
+                    timestamp: new Date().toISOString()
+                };
+                attendanceHistory.push(newAbsen);
+                saveHistory();
+                return true;
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            loginBtn.addEventListener('click', function() {
+                const nim = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                const user = USERS.find(u => u.nim === nim && u.password === password);
+                if (user) {
+                    setCurrentUser(user);
+                    showDashboard(user);
+                } else {
+                    alert('NIM/NIDN atau password salah!');
+                }
+            });
+
+            logoutMhs.addEventListener('click', function() { setCurrentUser(null); loginView.style.display = 'block'; dashMhs.style.display = 'none'; });
+            logoutDsn.addEventListener('click', function() { setCurrentUser(null); loginView.style.display = 'block'; dashDsn.style.display = 'none'; });
+
+            cardMasukMhs.addEventListener('click', () => setActiveCardMhs('masuk'));
+            cardPulangMhs.addEventListener('click', () => {
+                if (!currentUser) return;
+                if (!canAbsenPulangMhs(currentUser.nim)) {
+                    alert('Anda belum absen masuk hari ini!');
+                    setActiveCardMhs('masuk');
+                    return;
+                }
+                setActiveCardMhs('pulang');
+            });
+
+            absenBtnMhs.addEventListener('click', function() {
+                if (!currentUser || currentUser.role !== 'mahasiswa') return;
+                if (selectedTypeMhs === 'pulang' && !canAbsenPulangMhs(currentUser.nim)) {
+                    alert('Silakan absen masuk terlebih dahulu.');
+                    setActiveCardMhs('masuk');
+                    return;
+                }
+                if (addAbsenMahasiswa(currentUser.nim, selectedTypeMhs)) {
+                    renderDashboardMahasiswa(currentUser);
+                    absenBtnMhs.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Memproses...';
+                    setTimeout(() => { absenBtnMhs.innerHTML = '<i class="fas fa-check-circle"></i> ABSEN SEKARANG'; }, 400);
+                }
+            });
+
+            resetMhsBtn.addEventListener('click', function() {
+                if (currentUser && currentUser.role === 'mahasiswa') {
+                    if (confirm('Reset seluruh riwayat absen pribadi?')) {
+                        attendanceHistory = attendanceHistory.filter(h => h.nim !== currentUser.nim);
+                        saveHistory();
+                        renderDashboardMahasiswa(currentUser);
+                    }
+                }
+            });
+
+            // inisialisasi
+            loadHistory();
+            if (checkAutoLogin()) {
+                showDashboard(currentUser);
+            } else {
+                loginView.style.display = 'block';
+            }
+            setActiveCardMhs('masuk');
+        })();
+    </script>
+</body>
+</html>
